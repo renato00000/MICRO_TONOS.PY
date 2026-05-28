@@ -9,7 +9,7 @@ while ejecutando :
     print("\n=== panel de microtonos ====")
     print("1.- Ver cuantos microtonos quedan libres")
     print("2.- Activar microtonos (Activacion de sonido)")
-    print("3.- Apagar microtonos")
+    print("3.- Recuperar microtonos")
     print("4.- Monitorear el sonido actual")
     print("5.- Salir")
     opcion = int(input("elije una opcion (1 - 5): "))
@@ -43,5 +43,21 @@ while ejecutando :
                         time.sleep(0.05)
             except ValueError:
                 print("ERROR")
+    elif opcion == 3:
+        try:
+            print(f"\n recuperar microtonos, actualmente hay {microtonos_activos} microtonos activos")
+            cantidad = int(input("cuantos microtonos quieres recuperar? : "))
+            if cantidad <= 0:
+                print("Error , la cantidad de microtonos a recuperar debe ser mayor a 0")
+            elif microtonos_libres + cantidad > maximo_microtonos:
+                print(f"Error : no puedes apagar tantos microtonos porque el maximo es {maximo_microtonos}")
+            else:
+                microtonos_libres += cantidad
+                microtonos_activos -= cantidad
+                print(f"recuperaste {cantidad} de microtonos para ser usados en otro momento")
+                winsound.Beep(440,150)
+        except ValueError:
+            print("Error , debes colocar un numero entero")       
+
     else:
         print("ERROR")
